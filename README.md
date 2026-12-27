@@ -15,10 +15,10 @@ npm install
 npm run dev
 ```
 
-- Client: http://localhost:5173
+- Client: http://localhost:5174
 - Server: http://localhost:8787
 
-Open `/host` on the shared screen. Open `/play` on other browsers or phones on the same machine. For phones on the LAN, use the laptop IP and port 5173; Vite proxies `/ws` to the server.
+Open `/host` on the shared screen. Open `/play` on other browsers or phones on the same machine. For phones on the LAN, use the laptop IP and port 5174; Vite proxies `/ws` to the server.
 
 ```bash
 npm test

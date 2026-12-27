@@ -1,0 +1,139 @@
+:root {
+  color-scheme: dark;
+  --bg: #14110e;
+  --surface: #1f1a16;
+  --line: #3a322b;
+  --ink: #f6efe6;
+  --muted: #b3a89a;
+  --accent: #f0a202;
+  --accent-ink: #1a1204;
+  --danger: #e85d4c;
+  --ok: #3dbe8c;
+  font-family: "Avenir Next", "Segoe UI", sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+}
+
+* { box-sizing: border-box; }
+html, body, #root { min-height: 100%; margin: 0; }
+body { background: radial-gradient(1200px 600px at 10% -10%, #2a2118, var(--bg)); }
+button, input, textarea, select { font: inherit; color: inherit; }
+a { color: inherit; }
+
+.shell {
+  width: min(920px, calc(100% - 32px));
+  margin: 0 auto;
+  padding: 28px 0 48px;
+}
+.home { padding-top: 12vh; }
+.eyebrow {
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--accent);
+  font-size: 12px;
+  margin: 0 0 8px;
+}
+h1, h2 { font-family: Palatino, "Palatino Linotype", serif; font-weight: 600; margin: 0 0 12px; }
+h1 { font-size: clamp(56px, 12vw, 96px); line-height: 0.9; }
+h2 { font-size: clamp(28px, 5vw, 44px); line-height: 1.15; }
+.lede { font-size: 20px; color: var(--muted); margin: 0 0 28px; }
+.muted { color: var(--muted); }
+.error { color: var(--danger); }
+.banner {
+  background: #3a221c;
+  color: #ffd2cb;
+  padding: 10px 14px;
+  border-radius: 12px;
+}
+.brand { text-decoration: none; font-weight: 700; letter-spacing: 0.04em; }
+.top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 28px; }
+.timer {
+  min-width: 64px;
+  text-align: center;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 8px 12px;
+  font-variant-numeric: tabular-nums;
+}
+
+.home-actions, .stack, .join-form { display: grid; gap: 12px; }
+.home-actions { max-width: 420px; }
+label { display: grid; gap: 6px; color: var(--muted); font-size: 14px; }
+input, textarea, select {
+  width: 100%;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 14px 16px;
+}
+textarea { resize: vertical; }
+
+.btn {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  border-radius: 999px;
+  padding: 14px 18px;
+  text-decoration: none;
+  cursor: pointer;
+}
+.btn.primary { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); font-weight: 700; }
+.btn:disabled { opacity: 0.45; cursor: not-allowed; }
+
+.how { color: var(--muted); padding-left: 18px; margin-top: 36px; }
+.how li { margin: 8px 0; }
+
+.stage { display: grid; gap: 18px; }
+.code {
+  font-family: Palatino, "Palatino Linotype", serif;
+  font-size: clamp(72px, 18vw, 140px);
+  letter-spacing: 0.18em;
+  margin: 0;
+}
+.row { display: flex; gap: 12px; flex-wrap: wrap; align-items: end; }
+.rounds { width: 120px; }
+
+.players { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; }
+.players li {
+  display: grid;
+  grid-template-columns: 12px 1fr auto auto auto;
+  gap: 10px;
+  align-items: center;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 12px 14px;
+}
+.players li.off { opacity: 0.5; }
+.players em { color: var(--muted); font-style: normal; font-size: 13px; }
+.dot { width: 10px; height: 10px; border-radius: 50%; background: var(--ok); }
+.players li.off .dot { background: var(--muted); }
+
+.cards { display: grid; gap: 12px; }
+.card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  padding: 18px;
+  text-align: left;
+}
+.card.vote { cursor: pointer; }
+.card.picked { border-color: var(--accent); }
+.card.revealed small { color: var(--muted); }
+.locked { color: var(--ok); font-size: 20px; }
+.scores { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; }
+.scores li {
+  display: flex;
+  justify-content: space-between;
+  background: var(--surface);
+  border-radius: 14px;
+  padding: 12px 14px;
+}
+
+@media (max-width: 640px) {
+  .shell { width: min(100% - 24px, 920px); padding-top: 18px; }
+  .home { padding-top: 8vh; }
+}
