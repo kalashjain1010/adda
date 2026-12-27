@@ -11,7 +11,7 @@ const PORT = Number(process.env.PORT || 8787)
 const DEV = process.env.ADDA_DEV === '1'
 const ROOT = fileURLToPath(new URL('..', import.meta.url))
 const DIST = join(ROOT, 'dist')
-const store = openStore(join(ROOT, 'data', 'adda.sqlite'))
+const store = openStore(process.env.VERCEL ? '/tmp/adda.sqlite' : join(ROOT, 'data', 'adda.sqlite'))
 const engine = createEngine(store)
 engine.restore()
 
@@ -193,7 +193,7 @@ const server = createServer((req, res) => {
   serveStatic(req.url || '/', res)
 })
 
-const wss = new WebSocketServer({ server, path: '/ws' })
+const wss = new WebSocketServer(process.env.VERCEL ? { server } : { server, path: '/ws' })
 
 wss.on('connection', (socket) => {
   const client: Client = { socket, code: null, token: null, role: null }
@@ -223,6 +223,10 @@ setInterval(() => {
   }
 }, 250)
 
-server.listen(PORT, () => {
-  console.log(`Adda server on http://localhost:${PORT}`)
-})
+export default server
+
+if (!process.env.VERCEL) {
+  server.listen(PORT, () => {
+    console.log(`Adda server on http://localhost:${PORT}`)
+  })
+}
