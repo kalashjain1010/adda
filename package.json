@@ -1,0 +1,14 @@
+{
+  "name": "adda",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "node scripts/dev.mjs",
+    "build": "tsc -b && vite build",
+    "start": "node --experimental-strip-types server/index.ts",
+    "preview": "npm run build && npm start",
+    "lint": "oxlint",
+    "test": "node --experimental-strip-types --test tests/*.test.ts"
+  }
+}
